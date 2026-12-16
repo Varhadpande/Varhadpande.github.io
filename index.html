@@ -33,9 +33,8 @@
   .contact a { margin-right:18px; font-size:.95rem; }
 
   .chips { display:flex; flex-wrap:wrap; gap:8px; }
-  .chip { display:inline-flex; align-items:center; gap:6px; background:var(--panel);
+  .chip { display:inline-flex; align-items:center; gap:7px; background:var(--panel);
           border:1px solid var(--line); border-radius:20px; padding:5px 14px; font-size:.88rem; }
-  .chip img { width:16px; height:16px; object-fit:contain; }
 
   h2 { font-size:1.6rem; margin:64px 0 18px; padding-bottom:10px; border-bottom:1px solid var(--line); }
   h3 { font-size:1.12rem; margin:34px 0 14px; color:var(--accent); }
@@ -48,10 +47,14 @@
   .card p { margin:0 0 10px; color:var(--muted); font-size:.95rem; }
 
   .tools { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
-  .tool { display:inline-flex; align-items:center; gap:6px; background:var(--bg);
+  .tool { display:inline-flex; align-items:center; gap:7px; background:var(--bg);
           border:1px solid var(--line); border-radius:6px; padding:3px 10px;
           font-size:.82rem; color:var(--text); }
-  .tool img { width:16px; height:16px; object-fit:contain; }
+
+  .ic { display:inline-flex; align-items:center; justify-content:center; flex:none;
+        width:16px; height:16px; border-radius:4px; font-size:7px; font-weight:700;
+        color:#fff; letter-spacing:-.2px; }
+  .ic.mask { border-radius:0; font-size:0; }
 
   .cert { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 20px; }
   .cert span { color:var(--muted); font-size:.9rem; }
@@ -80,14 +83,13 @@
 <div class="wrap">
 
   <section class="hero">
-    <img src="generated-image%20(2)-min.png" alt="Prathamesh Varhadpande">
+    <img src="photo.png" alt="Prathamesh Varhadpande">
     <div>
       <h1>Prathamesh Varhadpande</h1>
-      <div class="role">Senior Data Engineer</div>
+      <div class="role">Data Engineer</div>
       <p class="pitch">I design and run cloud data platforms and BI solutions that turn raw data into trusted, decision-ready reporting.</p>
       <div class="contact">
         <a href="mailto:pravindra@ccsglobaltech.com">Email</a>
-        <a href="https://www.linkedin.com/in/your-profile">LinkedIn</a>
         <a href="https://github.com/Varhadpande">GitHub</a>
       </div>
     </div>
@@ -266,45 +268,64 @@
 </div>
 
 <script>
-  const SI  = s => `https://cdn.simpleicons.org/${s}`;
-  const DEV = s => `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${s}/${s}-original.svg`;
-  const LOC = s => `icons/${s}.svg`;
+  const BASE = "https://cdn.jsdelivr.net/npm/simple-icons@9.21.0/icons/";
 
-  // Order matters: longer names first
-  const ICONS = {
-    "Azure Data Factory": LOC("azure-data-factory"),
-    "Snowflake": SI("snowflake"),
-    "dbt": SI("dbt"),
-    "Databricks": SI("databricks"),
-    "PySpark": SI("apachespark"),
-    "Delta Lake": SI("databricks"),
-    "Python": DEV("python"),
-    "SQL Server": DEV("microsoftsqlserver"),
-    "SQL": DEV("azuresqldatabase"),
-    "Power BI": LOC("power-bi"),
-    "DAX": LOC("power-bi"),
-    "Semantic Model": LOC("power-bi"),
-    "Power Apps": LOC("power-apps"),
-    "Power Automate": LOC("power-automate"),
-    "Power Platform": LOC("power-platform"),
-    "Dataverse": LOC("dataverse"),
-    "SharePoint": LOC("sharepoint"),
-    "Microsoft Fabric": LOC("fabric"),
-    "Lakehouse": LOC("fabric"),
-    "Azure": DEV("azure")
-  };
+  // [match text, simple-icons slug or null, color, badge letters]  (longer names first)
+  const ICONS = [
+    ["Azure Data Factory", null,               "#0F9D58", "DF"],
+    ["Microsoft Fabric",   null,               "#117865", "F"],
+    ["Power Automate",     "powerautomate",    "#2B7CD3", "PA"],
+    ["Power Platform",     null,               "#9B4F96", "PP"],
+    ["Power Apps",         "powerapps",        "#B05BB0", "PA"],
+    ["Power BI",           "powerbi",          "#F2C811", "BI"],
+    ["Semantic Model",     "powerbi",          "#F2C811", "BI"],
+    ["DAX",                "powerbi",          "#F2C811", "BI"],
+    ["Dataverse",          null,               "#2E7D9A", "DV"],
+    ["SharePoint",         "microsoftsharepoint","#2B8CC4","SP"],
+    ["Snowflake",          "snowflake",        "#29B5E8", "SF"],
+    ["dbt",                "dbt",              "#FF694B", "db"],
+    ["Databricks",         "databricks",       "#FF3621", "DB"],
+    ["Delta Lake",         "databricks",       "#FF3621", "DL"],
+    ["PySpark",            "apachespark",      "#E25A1C", "PS"],
+    ["Lakehouse",          null,               "#117865", "LH"],
+    ["Python",             "python",           "#4B8BBE", "Py"],
+    ["SQL Server",         "microsoftsqlserver","#E0453F","SQL"],
+    ["SQL",                "microsoftsqlserver","#E0453F","SQL"],
+    ["Azure",              "microsoftazure",   "#3AA0F0", "Az"]
+  ];
 
-  function iconFor(name) {
-    const key = Object.keys(ICONS).find(k => name.toLowerCase().includes(k.toLowerCase()));
-    return key ? ICONS[key] : null;
+  function findIcon(name) {
+    const n = name.toLowerCase();
+    return ICONS.find(i => n.includes(i[0].toLowerCase()));
   }
-  function withIcon(el, name) {
-    const src = iconFor(name);
-    if (!src) return;
-    const img = new Image();
-    img.src = src; img.alt = ""; img.loading = "lazy";
-    img.onerror = () => img.remove();
-    el.prepend(img);
+
+  function makeIcon(name) {
+    const entry = findIcon(name);
+    if (!entry) return null;
+    const [, slug, color, letters] = entry;
+    const el = document.createElement("i");
+    el.className = "ic";
+    el.style.background = color;
+    el.textContent = letters;          // badge shown by default
+    if (slug) {
+      const test = new Image();
+      test.onload = () => {
+        const url = `url("${BASE}${slug}.svg")`;
+        el.classList.add("mask");
+        el.textContent = "";
+        el.style.webkitMaskImage = el.style.maskImage = url;
+        el.style.webkitMaskRepeat = el.style.maskRepeat = "no-repeat";
+        el.style.webkitMaskPosition = el.style.maskPosition = "center";
+        el.style.webkitMaskSize = el.style.maskSize = "contain";
+      };
+      test.src = `${BASE}${slug}.svg`;
+    }
+    return el;
+  }
+
+  function addIcon(host, name) {
+    const ic = makeIcon(name);
+    if (ic) host.prepend(ic);
   }
 
   document.querySelectorAll(".tools").forEach(box => {
@@ -314,12 +335,12 @@
       const span = document.createElement("span");
       span.className = "tool";
       span.append(n);
-      withIcon(span, n);
+      addIcon(span, n);
       box.appendChild(span);
     });
   });
 
-  document.querySelectorAll(".chip").forEach(c => withIcon(c, c.textContent.trim()));
+  document.querySelectorAll(".chip").forEach(c => addIcon(c, c.textContent.trim()));
 </script>
 
 </body>
