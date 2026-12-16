@@ -32,13 +32,10 @@
   .pitch { max-width:560px; margin:0 0 12px; }
   .contact a { margin-right:18px; font-size:.95rem; }
 
-  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin:14px 0 26px; }
-  .stat { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; text-align:center; }
-  .stat b { display:block; font-size:1.7rem; color:var(--accent); }
-  .stat span { color:var(--muted); font-size:.88rem; }
-
   .chips { display:flex; flex-wrap:wrap; gap:8px; }
-  .chip { background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:5px 14px; font-size:.88rem; }
+  .chip { display:inline-flex; align-items:center; gap:6px; background:var(--panel);
+          border:1px solid var(--line); border-radius:20px; padding:5px 14px; font-size:.88rem; }
+  .chip img { width:16px; height:16px; object-fit:contain; }
 
   h2 { font-size:1.6rem; margin:64px 0 18px; padding-bottom:10px; border-bottom:1px solid var(--line); }
   h3 { font-size:1.12rem; margin:34px 0 14px; color:var(--accent); }
@@ -49,7 +46,12 @@
   .card:hover { border-color:var(--accent); transform:translateY(-3px); }
   .card h4 { margin:0 0 6px; font-size:1.05rem; }
   .card p { margin:0 0 10px; color:var(--muted); font-size:.95rem; }
-  .tools { font-size:.82rem; color:var(--accent); margin-bottom:10px; }
+
+  .tools { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .tool { display:inline-flex; align-items:center; gap:6px; background:var(--bg);
+          border:1px solid var(--line); border-radius:6px; padding:3px 10px;
+          font-size:.82rem; color:var(--text); }
+  .tool img { width:16px; height:16px; object-fit:contain; }
 
   .cert { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 20px; }
   .cert span { color:var(--muted); font-size:.9rem; }
@@ -70,7 +72,7 @@
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#certifications">Certifications</a>
-      <a href="mailto:you@email.com">Contact</a>
+      <a href="mailto:pravindra@ccsglobaltech.com">Contact</a>
     </div>
   </div>
 </nav>
@@ -78,7 +80,7 @@
 <div class="wrap">
 
   <section class="hero">
-    <img src="generated-image (2)-min.png" alt="Prathamesh">
+    <img src="generated-image%20(2)-min.png" alt="Prathamesh Varhadpande">
     <div>
       <h1>Prathamesh Varhadpande</h1>
       <div class="role">Senior Data Engineer</div>
@@ -91,13 +93,6 @@
     </div>
   </section>
 
-  <section class="stats">
-    <div class="stat"><b>X+</b><span>Years of experience</span></div>
-    <div class="stat"><b>XX+</b><span>Pipelines delivered</span></div>
-    <div class="stat"><b>XX+</b><span>Dashboards in production</span></div>
-    <div class="stat"><b>3</b><span>Industries served</span></div>
-  </section>
-
   <div class="chips">
     <span class="chip">Snowflake</span><span class="chip">dbt</span>
     <span class="chip">Azure Data Factory</span><span class="chip">Databricks</span>
@@ -108,10 +103,9 @@
   <section id="about">
     <h2>About</h2>
     <p>
-      I am a data engineer with X years of experience building cloud pipelines, dimensional models,
-      and reporting layers. I have worked in transportation and healthcare, delivering incremental
-      loads, SCD Type 2 history, automated data quality tests, and Power BI semantic models.
-      I care about reliable, well-tested data that business teams can trust.
+      I am a Data Engineer with multiple years of experience in data domain, mostly on azure side. I have worked on end to end pipelines where I have ingested and orchestrated data using Azure Data Factory,
+      built transformation layers via medallion architecture in databricks and snowflake. Leveraged Spark for heavy data processing, did transformation with dbt on Snowflake side. Have exposure to Synapse where I built
+      views on top of the gold layers that fed the downstream reporting, mostly PowerBI.
     </p>
   </section>
 
@@ -124,19 +118,19 @@
         <h4>Power Apps: Project Management System</h4>
         <p>Problem solved and business result in one line.</p>
         <div class="tools">Power Apps · Power Automate · Dataverse · SharePoint</div>
-        <a href="https://github.com/your-username/repo">View repo →</a>
+        <a href="https://github.com/Varhadpande/repo">View repo →</a>
       </div>
       <div class="card">
         <h4>Power Apps: Revenue Tracker App</h4>
         <p>Problem solved and business result in one line.</p>
         <div class="tools">Power Apps · Power Automate · Dataverse · SharePoint</div>
-        <a href="https://github.com/your-username/repo">View repo →</a>
+        <a href="https://github.com/Varhadpande/repo">View repo →</a>
       </div>
       <div class="card">
         <h4>Power Automate: Employee Leave Approval Automation</h4>
         <p>Problem solved and business result in one line.</p>
         <div class="tools">Power Apps · Power Automate · Dataverse · SharePoint</div>
-        <a href="https://github.com/your-username/repo">View repo →</a>
+        <a href="https://github.com/Varhadpande/repo">View repo →</a>
       </div>
     </div>
 
@@ -146,7 +140,7 @@
         <h4>Healthcare Provider Dashboard</h4>
         <p>Problem solved and business result in one line.</p>
         <div class="tools">Power BI · DAX · Semantic Model · RLS</div>
-        <a href="https://github.com/your-username/repo">View repo →</a>
+        <a href="https://github.com/Varhadpande/repo">View repo →</a>
       </div>
     </div>
 
@@ -156,37 +150,37 @@
         <h4>Snowflake: Real Cricket Analytics</h4>
         <p>Problem solved and business result in one line.</p>
         <div class="tools">Azure Data Factory · Snowflake · dbt</div>
-        <a href="https://github.com/your-username/repo">View repo →</a>
+        <a href="https://github.com/Varhadpande/repo">View repo →</a>
       </div>
       <div class="card">
         <h4>Snowflake-DBT: Netflix Data Analysis</h4>
         <p>Problem solved and business result in one line.</p>
         <div class="tools">Azure Data Factory · Snowflake · dbt</div>
-        <a href="https://github.com/your-username/repo">View repo →</a>
+        <a href="https://github.com/Varhadpande/repo">View repo →</a>
       </div>
       <div class="card">
         <h4>Snowflake: Swiggy Data</h4>
         <p>Problem solved and business result in one line.</p>
         <div class="tools">Azure Data Factory · Snowflake · dbt</div>
-        <a href="https://github.com/your-username/repo">View repo →</a>
+        <a href="https://github.com/Varhadpande/repo">View repo →</a>
       </div>
       <div class="card">
         <h4>Snowflake-DBT: MediFlow</h4>
         <p>Problem solved and business result in one line.</p>
         <div class="tools">Azure Data Factory · Snowflake · dbt</div>
-        <a href="https://github.com/your-username/repo">View repo →</a>
+        <a href="https://github.com/Varhadpande/repo">View repo →</a>
       </div>
       <div class="card">
         <h4>Snowflake: Maruti Auto Datawarehouse</h4>
         <p>Problem solved and business result in one line.</p>
         <div class="tools">Azure Data Factory · Snowflake · dbt</div>
-        <a href="https://github.com/your-username/repo">View repo →</a>
+        <a href="https://github.com/Varhadpande/repo">View repo →</a>
       </div>
       <div class="card">
-        <h4>Snowflake: Zomato Datawarehouse & Analytics</h4>
+        <h4>Snowflake: Zomato Datawarehouse &amp; Analytics</h4>
         <p>Problem solved and business result in one line.</p>
         <div class="tools">Azure Data Factory · Snowflake · dbt</div>
-        <a href="https://github.com/your-username/repo">View repo →</a>
+        <a href="https://github.com/Varhadpande/repo">View repo →</a>
       </div>
     </div>
 
@@ -196,43 +190,43 @@
         <h4>Contoso Health</h4>
         <p>Problem solved and business result in one line.</p>
         <div class="tools">Databricks · PySpark · Delta Lake</div>
-        <a href="https://github.com/your-username/repo">View repo →</a>
+        <a href="https://github.com/Varhadpande/repo">View repo →</a>
       </div>
       <div class="card">
         <h4>Tokyo Olympics</h4>
         <p>Problem solved and business result in one line.</p>
         <div class="tools">Databricks · PySpark · Delta Lake</div>
-        <a href="https://github.com/your-username/repo">View repo →</a>
+        <a href="https://github.com/Varhadpande/repo">View repo →</a>
       </div>
       <div class="card">
         <h4>Azure Databricks with Unity Catalog</h4>
         <p>Problem solved and business result in one line.</p>
         <div class="tools">Databricks · PySpark · Delta Lake</div>
-        <a href="https://github.com/your-username/repo">View repo →</a>
+        <a href="https://github.com/Varhadpande/repo">View repo →</a>
       </div>
       <div class="card">
         <h4>Databricks Lakeflow Declarative Pipelines</h4>
         <p>Problem solved and business result in one line.</p>
         <div class="tools">Databricks · PySpark · Delta Lake</div>
-        <a href="https://github.com/your-username/repo">View repo →</a>
+        <a href="https://github.com/Varhadpande/repo">View repo →</a>
       </div>
       <div class="card">
         <h4>Uber End to End Data Engineering</h4>
         <p>Problem solved and business result in one line.</p>
         <div class="tools">Databricks · PySpark · Delta Lake</div>
-        <a href="https://github.com/your-username/repo">View repo →</a>
+        <a href="https://github.com/Varhadpande/repo">View repo →</a>
       </div>
       <div class="card">
         <h4>Real-Time Credit Card Fraud Detection Platform</h4>
         <p>Problem solved and business result in one line.</p>
         <div class="tools">Databricks · PySpark · Delta Lake</div>
-        <a href="https://github.com/your-username/repo">View repo →</a>
+        <a href="https://github.com/Varhadpande/repo">View repo →</a>
       </div>
       <div class="card">
         <h4>Metadata driven Data Platform on Azure and Databricks</h4>
         <p>Problem solved and business result in one line.</p>
         <div class="tools">Databricks · PySpark · Delta Lake</div>
-        <a href="https://github.com/your-username/repo">View repo →</a>
+        <a href="https://github.com/Varhadpande/repo">View repo →</a>
       </div>
     </div>
 
@@ -242,7 +236,7 @@
         <h4>Learning Management System</h4>
         <p>Problem solved and business result in one line.</p>
         <div class="tools">Lakehouse · Pipelines · Warehouse</div>
-        <a href="https://github.com/your-username/repo">View repo →</a>
+        <a href="https://github.com/Varhadpande/repo">View repo →</a>
       </div>
     </div>
 
@@ -252,7 +246,7 @@
         <h4>Healthcare Revenue-Cycle Warehouse</h4>
         <p>Star schema for claims, payments, and denials using synthetic data.</p>
         <div class="tools">SQL Server · Star Schema · SCD Type 2</div>
-        <a href="https://github.com/your-username/repo">View repo →</a>
+        <a href="https://github.com/Varhadpande/repo">View repo →</a>
       </div>
     </div>
   </section>
@@ -260,16 +254,73 @@
   <section id="certifications">
     <h2>Certifications</h2>
     <div class="grid">
-      <div class="cert">Snowflake Snow Pro Core<br><span>Snowflake · 2026</span></div>
+      <div class="cert">Snowflake SnowPro Core<br><span>Snowflake · 2026</span></div>
       <div class="cert">Fabric Data Engineer Associate<br><span>Microsoft · 2025</span></div>
-      <div class="cert">PowerBI Data Analyst<br><span>Microsoft · 2025</span></div>
+      <div class="cert">Power BI Data Analyst<br><span>Microsoft · 2025</span></div>
       <div class="cert">Tableau Desktop Foundations<br><span>Salesforce · 2026</span></div>
       <div class="cert">Power Platform Fundamentals<br><span>Microsoft · 2026</span></div>
     </div>
   </section>
 
-  <footer>© 2026 Your Name</footer>
+  <footer>© 2026 Prathamesh Varhadpande</footer>
 </div>
+
+<script>
+  const SI  = s => `https://cdn.simpleicons.org/${s}`;
+  const DEV = s => `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${s}/${s}-original.svg`;
+  const LOC = s => `icons/${s}.svg`;
+
+  // Order matters: longer names first
+  const ICONS = {
+    "Azure Data Factory": LOC("azure-data-factory"),
+    "Snowflake": SI("snowflake"),
+    "dbt": SI("dbt"),
+    "Databricks": SI("databricks"),
+    "PySpark": SI("apachespark"),
+    "Delta Lake": SI("databricks"),
+    "Python": DEV("python"),
+    "SQL Server": DEV("microsoftsqlserver"),
+    "SQL": DEV("azuresqldatabase"),
+    "Power BI": LOC("power-bi"),
+    "DAX": LOC("power-bi"),
+    "Semantic Model": LOC("power-bi"),
+    "Power Apps": LOC("power-apps"),
+    "Power Automate": LOC("power-automate"),
+    "Power Platform": LOC("power-platform"),
+    "Dataverse": LOC("dataverse"),
+    "SharePoint": LOC("sharepoint"),
+    "Microsoft Fabric": LOC("fabric"),
+    "Lakehouse": LOC("fabric"),
+    "Azure": DEV("azure")
+  };
+
+  function iconFor(name) {
+    const key = Object.keys(ICONS).find(k => name.toLowerCase().includes(k.toLowerCase()));
+    return key ? ICONS[key] : null;
+  }
+  function withIcon(el, name) {
+    const src = iconFor(name);
+    if (!src) return;
+    const img = new Image();
+    img.src = src; img.alt = ""; img.loading = "lazy";
+    img.onerror = () => img.remove();
+    el.prepend(img);
+  }
+
+  document.querySelectorAll(".tools").forEach(box => {
+    const names = box.textContent.split("·").map(s => s.trim()).filter(Boolean);
+    box.textContent = "";
+    names.forEach(n => {
+      const span = document.createElement("span");
+      span.className = "tool";
+      span.append(n);
+      withIcon(span, n);
+      box.appendChild(span);
+    });
+  });
+
+  document.querySelectorAll(".chip").forEach(c => withIcon(c, c.textContent.trim()));
+</script>
 
 </body>
 </html>
