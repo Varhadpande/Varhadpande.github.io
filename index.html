@@ -4,54 +4,61 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your Name – Data Engineer</title>
+<meta name="description" content="Data Engineer specializing in Snowflake, dbt, Azure, Databricks, Fabric and Power BI.">
 <style>
-  :root { --bg:#0f1318; --panel:#161c23; --line:#27313c; --green:#2b8be0; --text:#e6eaee; --muted:#9aa6b2; }
+  :root {
+    --bg:#0F172A; --panel:#1E293B; --line:#334155;
+    --text:#E2E8F0; --muted:#94A3B8; --accent:#60A5FA;
+  }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body { margin:0; background:var(--bg); color:var(--text);
-         font-family:Inter, "Segoe UI", Arial, sans-serif; line-height:1.65; }
-  .wrap { max-width:960px; margin:auto; padding:0 24px; }
-  a { color:var(--green); text-decoration:none; }
+         font-family:Inter, "Segoe UI", Arial, sans-serif; font-size:17px; line-height:1.7; }
+  .wrap { max-width:980px; margin:auto; padding:0 24px; }
+  a { color:var(--accent); text-decoration:none; }
   a:hover { text-decoration:underline; }
 
-  /* Top bar */
-  nav { border-bottom:1px solid var(--line); padding:14px 0; }
-  nav .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
-  nav a { color:var(--muted); margin-left:18px; font-size:.92rem; }
-  nav a:hover { color:var(--green); text-decoration:none; }
+  nav { position:sticky; top:0; z-index:10; background:rgba(15,23,42,.95);
+        border-bottom:1px solid var(--line); padding:14px 0; }
+  nav .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
   nav strong { color:var(--text); }
+  nav a { color:var(--muted); margin-left:18px; font-size:.92rem; }
+  nav a:hover { color:var(--accent); text-decoration:none; }
 
-  /* Hero */
-  .hero { padding:56px 0 32px; display:flex; gap:36px; align-items:center; flex-wrap:wrap; }
-  .hero img { width:160px; height:160px; border-radius:50%; object-fit:cover; border:2px solid var(--green); }
-  .hero h1 { margin:0; font-size:2.4rem; font-weight:700; }
-  .role { color:var(--green); font-size:1.15rem; font-weight:600; margin:2px 0 10px; }
-  .pitch { color:var(--text); max-width:560px; margin:0 0 12px; }
-  .contact a { margin-right:16px; font-size:.95rem; }
+  .hero { padding:60px 0 30px; display:flex; gap:36px; align-items:center; flex-wrap:wrap; }
+  .hero img { width:165px; height:165px; border-radius:50%; object-fit:cover; border:2px solid var(--accent); }
+  .hero h1 { margin:0; font-size:2.5rem; line-height:1.2; }
+  .role { color:var(--accent); font-size:1.2rem; font-weight:600; margin:4px 0 10px; }
+  .pitch { max-width:560px; margin:0 0 12px; }
+  .contact a { margin-right:18px; font-size:.95rem; }
 
-  /* Key numbers */
-  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin:12px 0 28px; }
-  .stat { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px; text-align:center; }
-  .stat b { display:block; font-size:1.7rem; color:var(--green); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin:14px 0 26px; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; text-align:center; }
+  .stat b { display:block; font-size:1.7rem; color:var(--accent); }
   .stat span { color:var(--muted); font-size:.88rem; }
 
-  /* Core skills */
-  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
-  .chip { border:1px solid var(--line); background:var(--panel); border-radius:20px; padding:5px 14px; font-size:.88rem; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:5px 14px; font-size:.88rem; }
 
-  h2 { font-size:1.5rem; margin:56px 0 16px; padding-bottom:8px; border-bottom:1px solid var(--line); }
-  h3 { font-size:1.1rem; margin:30px 0 12px; color:var(--green); }
+  h2 { font-size:1.6rem; margin:64px 0 18px; padding-bottom:10px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.12rem; margin:34px 0 14px; color:var(--accent); }
 
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
-  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:18px; }
-  .card:hover { border-color:var(--green); }
-  .card h4 { margin:0 0 6px; font-size:1.02rem; }
-  .card p { margin:0 0 10px; color:var(--muted); font-size:.94rem; }
-  .tools { font-size:.82rem; color:var(--green); margin-bottom:8px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:18px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px;
+          transition:border-color .2s, transform .2s; }
+  .card:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .card h4 { margin:0 0 6px; font-size:1.05rem; }
+  .card p { margin:0 0 10px; color:var(--muted); font-size:.95rem; }
+  .tools { font-size:.82rem; color:var(--accent); margin-bottom:10px; }
 
-  .cert { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px 18px; }
-  .cert span { color:var(--muted); font-size:.88rem; }
-  footer { margin:70px 0 30px; text-align:center; color:var(--muted); font-size:.88rem; }
+  .cert { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 20px; }
+  .cert span { color:var(--muted); font-size:.9rem; }
+
+  footer { margin:80px 0 30px; text-align:center; color:var(--muted); font-size:.88rem; }
+
+  section, .card { animation:fadeUp .6s ease both; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
 </style>
 </head>
 <body>
@@ -70,14 +77,12 @@
 
 <div class="wrap">
 
-  <!-- HERO: everything important is visible without scrolling -->
   <section class="hero">
-    <img src="photo.jpg" alt="Your Name">
+    <img src="photo.jpg" alt="Photo of Your Name">
     <div>
       <h1>Your Name</h1>
       <div class="role">Senior Data Engineer</div>
-      <p class="pitch">I design and run cloud data platforms and BI solutions that turn raw data into
-        trusted, decision-ready reporting.</p>
+      <p class="pitch">I design and run cloud data platforms and BI solutions that turn raw data into trusted, decision-ready reporting.</p>
       <div class="contact">
         <a href="mailto:you@email.com">you@email.com</a>
         <a href="https://www.linkedin.com/in/your-profile">LinkedIn</a>
@@ -90,97 +95,101 @@
     <div class="stat"><b>X+</b><span>Years of experience</span></div>
     <div class="stat"><b>XX+</b><span>Pipelines delivered</span></div>
     <div class="stat"><b>XX+</b><span>Dashboards in production</span></div>
-    <div class="stat"><b>3</b><span>Industries (transit, healthcare, ...)</span></div>
+    <div class="stat"><b>3</b><span>Industries served</span></div>
   </section>
 
   <div class="chips">
     <span class="chip">Snowflake</span><span class="chip">dbt</span>
     <span class="chip">Azure Data Factory</span><span class="chip">Databricks</span>
     <span class="chip">Microsoft Fabric</span><span class="chip">Power BI</span>
-    <span class="chip">SQL</span><span class="chip">Python</span>
+    <span class="chip">Power Platform</span><span class="chip">SQL</span><span class="chip">Python</span>
   </div>
 
-  <!-- ABOUT -->
-  <h2 id="about">About</h2>
-  <p>
-    I am a data engineer with X years of experience building cloud pipelines, dimensional models,
-    and reporting layers. I have worked in transportation and healthcare, delivering incremental
-    loads, SCD Type 2 history, automated data quality tests, and Power BI semantic models.
-    I care about reliable, well-tested data that business teams can trust.
-  </p>
+  <section id="about">
+    <h2>About</h2>
+    <p>
+      I am a data engineer with X years of experience building cloud pipelines, dimensional models,
+      and reporting layers. I have worked in transportation and healthcare, delivering incremental
+      loads, SCD Type 2 history, automated data quality tests, and Power BI semantic models.
+      I care about reliable, well-tested data that business teams can trust.
+    </p>
+  </section>
 
-  <!-- PROJECTS -->
-  <h2 id="projects">Projects</h2>
+  <section id="projects">
+    <h2>Projects</h2>
 
-  <h3>Power Platform</h3>
-  <div class="grid">
-    <div class="card">
-      <h4>Project Name</h4>
-      <p>Problem solved and business result in one line.</p>
-      <div class="tools">Power Apps · Power Automate · Dataverse · SharePoint</div>
-      <a href="https://github.com/your-username/repo">View repo →</a>
+    <h3>Power Platform</h3>
+    <div class="grid">
+      <div class="card">
+        <h4>Project Name</h4>
+        <p>Problem solved and business result in one line.</p>
+        <div class="tools">Power Apps · Power Automate · Dataverse · SharePoint</div>
+        <a href="https://github.com/your-username/repo">View repo →</a>
+      </div>
     </div>
-  </div>
 
-  <h3>Power BI</h3>
-  <div class="grid">
-    <div class="card">
-      <h4>Project Name</h4>
-      <p>Problem solved and business result in one line.</p>
-      <div class="tools">Power BI · DAX · Semantic Model · RLS</div>
-      <a href="https://github.com/your-username/repo">View repo →</a>
+    <h3>Power BI</h3>
+    <div class="grid">
+      <div class="card">
+        <h4>Project Name</h4>
+        <p>Problem solved and business result in one line.</p>
+        <div class="tools">Power BI · DAX · Semantic Model · RLS</div>
+        <a href="https://github.com/your-username/repo">View repo →</a>
+      </div>
     </div>
-  </div>
 
-  <h3>Azure, Snowflake and dbt</h3>
-  <div class="grid">
-    <div class="card">
-      <h4>Project Name</h4>
-      <p>Problem solved and business result in one line.</p>
-      <div class="tools">Azure Data Factory · Snowflake · dbt</div>
-      <a href="https://github.com/your-username/repo">View repo →</a>
+    <h3>Azure, Snowflake and dbt</h3>
+    <div class="grid">
+      <div class="card">
+        <h4>Project Name</h4>
+        <p>Problem solved and business result in one line.</p>
+        <div class="tools">Azure Data Factory · Snowflake · dbt</div>
+        <a href="https://github.com/your-username/repo">View repo →</a>
+      </div>
     </div>
-  </div>
 
-  <h3>Azure Databricks</h3>
-  <div class="grid">
-    <div class="card">
-      <h4>Project Name</h4>
-      <p>Problem solved and business result in one line.</p>
-      <div class="tools">Databricks · PySpark · Delta Lake</div>
-      <a href="https://github.com/your-username/repo">View repo →</a>
+    <h3>Azure Databricks</h3>
+    <div class="grid">
+      <div class="card">
+        <h4>Project Name</h4>
+        <p>Problem solved and business result in one line.</p>
+        <div class="tools">Databricks · PySpark · Delta Lake</div>
+        <a href="https://github.com/your-username/repo">View repo →</a>
+      </div>
     </div>
-  </div>
 
-  <h3>Microsoft Fabric</h3>
-  <div class="grid">
-    <div class="card">
-      <h4>Project Name</h4>
-      <p>Problem solved and business result in one line.</p>
-      <div class="tools">Lakehouse · Pipelines · Warehouse</div>
-      <a href="https://github.com/your-username/repo">View repo →</a>
+    <h3>Microsoft Fabric</h3>
+    <div class="grid">
+      <div class="card">
+        <h4>Project Name</h4>
+        <p>Problem solved and business result in one line.</p>
+        <div class="tools">Lakehouse · Pipelines · Warehouse</div>
+        <a href="https://github.com/your-username/repo">View repo →</a>
+      </div>
     </div>
-  </div>
 
-  <h3>Data Modelling</h3>
-  <div class="grid">
-    <div class="card">
-      <h4>Healthcare Revenue-Cycle Warehouse</h4>
-      <p>Star schema for claims, payments, and denials using synthetic data.</p>
-      <div class="tools">SQL Server · Star Schema · SCD Type 2</div>
-      <a href="https://github.com/your-username/repo">View repo →</a>
+    <h3>Data Modelling</h3>
+    <div class="grid">
+      <div class="card">
+        <h4>Healthcare Revenue-Cycle Warehouse</h4>
+        <p>Star schema for claims, payments, and denials using synthetic data.</p>
+        <div class="tools">SQL Server · Star Schema · SCD Type 2</div>
+        <a href="https://github.com/your-username/repo">View repo →</a>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <!-- CERTIFICATIONS -->
-  <h2 id="certifications">Certifications</h2>
-  <div class="grid">
-    <div class="cert">Certification Name<br><span>Issuer · Year</span></div>
-    <div class="cert">Certification Name<br><span>Issuer · Year</span></div>
-    <div class="cert">Certification Name<br><span>Issuer · Year</span></div>
-  </div>
+  <section id="certifications">
+    <h2>Certifications</h2>
+    <div class="grid">
+      <div class="cert">Certification Name<br><span>Issuer · Year</span></div>
+      <div class="cert">Certification Name<br><span>Issuer · Year</span></div>
+      <div class="cert">Certification Name<br><span>Issuer · Year</span></div>
+    </div>
+  </section>
 
   <footer>© 2026 Your Name</footer>
 </div>
+
 </body>
 </html>
