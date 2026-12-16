@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name – Data Engineer</title>
+<style>
+  :root { --bg:#0a0a0a; --card:#121212; --green:#00ff88; --text:#d6d6d6; --muted:#8a8a8a; --line:#1f3d2e; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font-family:"Segoe UI", Arial, sans-serif; line-height:1.6; }
+  .wrap { max-width:1000px; margin:auto; padding:40px 20px; }
+  a { color:var(--green); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+
+  nav { position:sticky; top:0; background:rgba(10,10,10,.95); border-bottom:1px solid var(--line);
+        padding:12px 20px; z-index:10; text-align:center; }
+  nav a { margin:0 10px; font-size:.9rem; }
+
+  .hero { display:flex; gap:30px; align-items:center; flex-wrap:wrap; }
+  .hero img { width:170px; height:170px; border-radius:50%; object-fit:cover;
+              border:3px solid var(--green); box-shadow:0 0 18px rgba(0,255,136,.35); }
+  .hero h1 { margin:0; color:var(--green); font-size:2.3rem; }
+  .title { font-size:1.2rem; color:#fff; margin:4px 0; }
+  .email { color:var(--muted); }
+
+  h2 { color:var(--green); border-bottom:1px solid var(--line); padding-bottom:6px; margin-top:50px; }
+  h3.stack-title { color:#fff; margin:32px 0 12px; border-left:4px solid var(--green); padding-left:10px; }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:18px; transition:.2s; }
+  .card:hover { border-color:var(--green); box-shadow:0 0 12px rgba(0,255,136,.25); }
+  .card h4 { margin:0 0 8px; color:#fff; }
+  .tools { font-size:.85rem; color:var(--green); margin:8px 0; }
+
+  .cert { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px 18px; }
+  .cert span { color:var(--muted); font-size:.9rem; }
+  footer { margin-top:60px; color:var(--muted); font-size:.9rem; text-align:center; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#power-platform">Power Platform</a>
+  <a href="#powerbi">Power BI</a>
+  <a href="#azure-snowflake-dbt">Snowflake + dbt</a>
+  <a href="#databricks">Databricks</a>
+  <a href="#fabric">Fabric</a>
+  <a href="#modelling">Data Modelling</a>
+  <a href="#certifications">Certifications</a>
+</nav>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <section class="hero" id="about">
+    <img src="photo.jpg" alt="Your Name">
+    <div>
+      <h1>Your Name</h1>
+      <div class="title">Data Engineer</div>
+      <div class="email">✉ <a href="mailto:you@email.com">you@email.com</a>
+        · <a href="https://www.linkedin.com/in/your-profile">LinkedIn</a>
+        · <a href="https://github.com/your-username">GitHub</a></div>
+    </div>
+  </section>
+
+  <h2>About Me</h2>
+  <p>
+    I am a data engineer with experience building cloud data pipelines, dimensional models,
+    and reports. I work with Snowflake, dbt, Azure, Databricks, Power BI, and the Power Platform.
+    I focus on clean data models, incremental loading, data quality, and dashboards that
+    business users can trust.
+  </p>
+
+  <h2>Projects by Stack</h2>
+
+  <!-- 1. POWER PLATFORM -->
+  <h3 class="stack-title" id="power-platform">Power Platform</h3>
+  <div class="grid">
+    <div class="card">
+      <h4>Project Name</h4>
+      <p>One line on the problem and the result.</p>
+      <div class="tools">Power Apps · Power Automate · Dataverse · SharePoint</div>
+      <a href="https://github.com/your-username/repo">View repo →</a>
+    </div>
+  </div>
+
+  <!-- 2. POWER BI -->
+  <h3 class="stack-title" id="powerbi">Power BI</h3>
+  <div class="grid">
+    <div class="card">
+      <h4>Project Name</h4>
+      <p>One line on the problem and the result.</p>
+      <div class="tools">Power BI · DAX · Semantic Model · RLS</div>
+      <a href="https://github.com/your-username/repo">View repo →</a>
+    </div>
+  </div>
+
+  <!-- 3. AZURE, SNOWFLAKE, DBT -->
+  <h3 class="stack-title" id="azure-snowflake-dbt">Azure, Snowflake and dbt</h3>
+  <div class="grid">
+    <div class="card">
+      <h4>Project Name</h4>
+      <p>One line on the problem and the result.</p>
+      <div class="tools">Azure Data Factory · Snowflake · dbt · Streams &amp; Tasks</div>
+      <a href="https://github.com/your-username/repo">View repo →</a>
+    </div>
+  </div>
+
+  <!-- 4. DATABRICKS -->
+  <h3 class="stack-title" id="databricks">Azure Databricks</h3>
+  <div class="grid">
+    <div class="card">
+      <h4>Project Name</h4>
+      <p>One line on the problem and the result.</p>
+      <div class="tools">Databricks · PySpark · Delta Lake · Data Lake</div>
+      <a href="https://github.com/your-username/repo">View repo →</a>
+    </div>
+  </div>
+
+  <!-- 5. FABRIC -->
+  <h3 class="stack-title" id="fabric">Microsoft Fabric</h3>
+  <div class="grid">
+    <div class="card">
+      <h4>Project Name</h4>
+      <p>One line on the problem and the result.</p>
+      <div class="tools">Fabric Lakehouse · Pipelines · Warehouse · Power BI</div>
+      <a href="https://github.com/your-username/repo">View repo →</a>
+    </div>
+  </div>
+
+  <!-- 6. DATA MODELLING -->
+  <h3 class="stack-title" id="modelling">Data Modelling</h3>
+  <div class="grid">
+    <div class="card">
+      <h4>Healthcare Revenue-Cycle Warehouse</h4>
+      <p>Star schema for claims, payments, and denials using synthetic data.</p>
+      <div class="tools">SQL Server · Star Schema · SCD Type 2 · SSIS</div>
+      <a href="https://github.com/your-username/repo">View repo →</a>
+    </div>
+  </div>
+
+  <!-- CERTIFICATIONS -->
+  <h2 id="certifications">Certifications</h2>
+  <div class="grid">
+    <div class="cert">Certification Name<br><span>Issuer · Year</span></div>
+    <div class="cert">Certification Name<br><span>Issuer · Year</span></div>
+    <div class="cert">Certification Name<br><span>Issuer · Year</span></div>
+  </div>
+
+  <footer>© 2026 Your Name</footer>
+</div>
+</body>
+</html>
